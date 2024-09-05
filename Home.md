@@ -90,14 +90,5 @@ This command processes each URL in the file, downloads, and converts them to MP3
 > [!NOTE]  
 > This function does not download all of them with parallel method that can cause race conditions and connection issue for low bandwidth connection, instead the function will retrieve the video information and then download them sequentially.
 
-## Contributing
-
-We welcome contributions! If you're interested in contributing, please read our [Code of Conduct](https://github.com/mitsuki31/ytmp3-js/blob/master/CODE_OF_CONDUCT.md).
-
-## License
-
-YTMP3-JS is licensed under the MIT License. See the full license [here](https://github.com/mitsuki31/ytmp3-js/blob/master/LICENSE).
-
-
 <!-- LINKS -->
 [ffmpeg]: https://ffmpeg.org
