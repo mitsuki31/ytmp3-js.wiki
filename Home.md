@@ -97,6 +97,86 @@ This command processes each URL in the file, downloads, and converts them to AAC
 
 For more information about APIs documentation and usage, please refer to [this homepage](https://mitsuki31.github.io/ytmp3-js).
 
+## Example API Usages
+
+Download an audio from a single YouTube URL:
+```javascript
+const ytmp3 = require('ytmp3-js');
+// ESM: import ytmp3 from 'ytmp3-js';
+
+const url = 'https://youtu.be/abcdefg'
+
+ytmp3.singleDownload(url)
+  .then(outFile => console.log(outFile))
+  .catch(err => console.error(err));
+```
+
+---
+
+Download audios from a list of YouTube URLs within a file:
+```javascript
+const ytmp3 = require('ytmp3-js');
+// ESM: import ytmp3 from 'ytmp3-js';
+
+const batchFile = 'path/to/myurls.txt';
+
+ytmp3.batchDownload(batchFile)
+  .then(outFiles => console.log(outFiles))
+  .catch(err => console.error(err));
+```
+
+---
+
+Download audios from multiple URLs from an array:
+
+<details>
+<summary><b>CJS</b></summary>
+
+```javascript
+const ytmp3 = require('ytmp3-js');
+
+const urls = [
+  'https://music.youtube.com/watch?v=abcdefg'
+  'https://youtube.com/watch?v=abcd1234'
+  // ... and more
+];
+
+(async () => {
+  // Iterate over the array of URL using for-loop
+  // Use this iteration to ensure the download processes
+  // runs sequentially instead of parallel
+  for (const url of urls) {
+    const outFile = await ytmp3.singleDownload(url);
+    console.log('Downloaded:', outFile);
+  }
+})();
+```
+
+</details>
+
+<details>
+<summary><b>ESM</b></summary>
+
+```javascript
+import ytmp3 from 'ytmp3-js';
+
+const urls = [
+  'https://music.youtube.com/watch?v=abcdefg'
+  'https://youtube.com/watch?v=abcd1234'
+  // ... and more
+];
+
+// Iterate over the array of URL using for-loop
+// Use this iteration to ensure the download processes
+// runs sequentially instead of parallel
+for (const url of urls) {
+  const outFile = await ytmp3.singleDownload(url);
+  console.log('Downloaded:', outFile);
+}
+```
+
+</details>
+
 ---
 
 ## Further Reading
