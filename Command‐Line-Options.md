@@ -1,5 +1,3 @@
-# Command-Line Options
-
 This section outlines all available command-line options for **YTMP3-JS**. These options give you full control over the download and audio conversion processes, enabling you to specify custom paths, configure [FFmpeg][ffmpeg] settings, and more. Whether you're downloading a single video or processing a batch, these options ensure flexibility and ease of use.
 
 ## Download Options
@@ -9,6 +7,7 @@ This section outlines all available command-line options for **YTMP3-JS**. These
 | `--cwd`         | `string`    | Sets the current working directory, used to resolve the `outDir` path. Defaults to the current directory. |
 | `-f` \| `--file` \| `--batch` | `string`    | Specifies a file path containing a list of YouTube URLs for batch downloading. |
 | `-c` \| `--config` | `string`    | Specifies a configuration file with a `downloadOptions` object to configure both download and audio converter options. |
+| `--no-config` | - | Disables both the global and specified configuration file parsing. |
 | `-o` \| `--outDir` \| `--out-dir` | `string`    | Specifies the output directory for downloaded files. Defaults to the current directory. |
 | `-C` \| `--convertAudio` \| `--convert-audio` | - | Enables the audio conversion behavior (requires [FFmpeg](https://ffmpeg.org)). |
 | `--no-convertAudio` \| `--no-convert-audio` | - | Disables the audio conversion behavior if enabled previously. |
