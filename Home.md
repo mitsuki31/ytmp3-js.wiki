@@ -37,11 +37,14 @@ ytmp3 <URL1> <URL2> <URL3> -o /home/downloads
 
 These commands will download the YouTube video to AAC format, saving it in the specified output directory.
 
-For more information about command line options, please refer to [Command Line Options](./Command-Line-Options) section.
+> [!NOTE]  
+> If there's no arguments specified when using the `ytmp3` command, the system will attempt to search the `downloads.txt` batch file at current directory and start batch downloads with that file. Otherwise, if unable to find the `downloads.txt` file, an error occurred and the program immediately exits.
+
+For more information about command line options, please refer to [Command Line Options](./Command-Line-Options) page.
 
 ---
 
-### Using JavaScript APIs (Programmatic)
+### Using JavaScript APIs (Programmatic)  
 
 You can also programmatically download and convert YouTube videos with YTMP3-JS in a Node.js environment.
 
