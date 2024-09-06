@@ -1,6 +1,6 @@
-# Welcome to YTMP3-JS's Wiki! 🔭 
+<h1 align="center">Welcome to YTMP3-JS's Wiki! 🔭</h1>
 
-## About
+## What is YTMP3-JS?
 
 **YTMP3-JS** is a Node.js module that provides a simple API to download and convert YouTube videos into MP3 format. It is designed for Linux environments, with special support for Termux on Android, but also works on Windows.
 
@@ -37,6 +37,8 @@ ytmp3 <URL1> <URL2> <URL3> -o /home/downloads
 
 These commands will download the YouTube video to AAC format, saving it in the specified output directory.
 
+For more information about command line options, please refer to [Command Line Options](./Command-Line-Options) section.
+
 ---
 
 ### Using JavaScript APIs (Programmatic)
@@ -45,7 +47,7 @@ You can also programmatically download and convert YouTube videos with YTMP3-JS 
 
 #### Single Video Download
 
-To download and convert a single YouTube video:
+To download a single YouTube video:
 
 ```javascript
 const ytmp3 = require('ytmp3-js');
@@ -56,7 +58,7 @@ ytmp3.singleDownload('https://www.youtube.com/watch?v=example', { outDir: '/home
   .catch((error) => console.error('An error occurred:', error));
 ```
 
-This will download the video, convert it to MP3, and save it in the provided directory.
+This will download the audio of the specified YouTube video, default convert it to AAC format, and save it in the provided directory.
 
 #### Batch Download
 
@@ -73,7 +75,7 @@ https://youtu.be/VIDEO_ID3
 
 </details>
 
-To download and convert multiple videos:
+To download multiple videos:
 
 ```javascript
 const ytmp3 = require('ytmp3-js');
@@ -85,10 +87,15 @@ ytmp3.batchDownload(batchFile, { outDir: '/home/downloads' })
   .catch((error) => console.error('An error occurred:', error));
 ```
 
-This command processes each URL in the file, downloads, and converts them to MP3 format, saving them in the specified output directory.
+This command processes each URL in the file, downloads, and converts them to AAC format (default), and saving them in the specified output directory.
 
 > [!NOTE]  
-> This function does not download all of them with parallel method that can cause race conditions and connection issue for low bandwidth connection, instead the function will retrieve the video information and then download them sequentially.
+> This function does not download all of them in parallel, which can produce race conditions and connection issues on low bandwidth connections; instead, it retrieves the video information and then downloads it sequentially.
+
+---
+
+For more information about APIs documentation and usage, please refer to [this homepage](https://mitsuki31.github.io/ytmp3-js).
+
 
 <!-- LINKS -->
 [ffmpeg]: https://ffmpeg.org
