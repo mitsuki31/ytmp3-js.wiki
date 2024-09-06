@@ -1,4 +1,4 @@
-<h1 align="center">Welcome to YTMP3-JS's Wiki! 🔭</h1>
+<h1 align="center">Welcome to YTMP3-JS' Wiki! 🔭</h1>
 
 ## What is YTMP3-JS?
 
@@ -9,7 +9,7 @@
 - **Cross-platform**: Works on Linux, Windows, macOS, and also Termux (Android).
 - **Efficient and Fast**: Optimized for asynchronous operations.
 - **Customizable**: Supports various configuration options to fine-tune the conversion process.
-- **FFmpeg Integration**: Uses [FFmpeg][ffmpeg] for high-quality audio processing.
+- **FFmpeg Integration**: Utilizes [FFmpeg][ffmpeg] for high-quality audio processing.
 
 ## Installation
 
@@ -92,9 +92,14 @@ This command processes each URL in the file, downloads, and converts them to AAC
 > [!NOTE]  
 > This function does not download all of them in parallel, which can produce race conditions and connection issues on low bandwidth connections; instead, it retrieves the video information and then downloads it sequentially.
 
+For more information about APIs documentation and usage, please refer to [this homepage](https://mitsuki31.github.io/ytmp3-js).
+
 ---
 
-For more information about APIs documentation and usage, please refer to [this homepage](https://mitsuki31.github.io/ytmp3-js).
+## Further Reading
+
+- [Command-Line Options](./Command-Line-Options)
+- [Configuration Setup](./Configuration-Setup)
 
 
 <!-- LINKS -->
