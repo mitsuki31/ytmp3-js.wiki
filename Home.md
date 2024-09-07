@@ -4,12 +4,17 @@
 
 **YTMP3-JS** is a Node.js module that provides a simple API to download and convert YouTube videos into MP3 format. It is designed for Linux environments, with special support for Termux on Android, but also works on Windows.
 
+This module offers both simple APIs and a command-line interface, allowing you to download audio from a single YouTube URL provided as an input argument or from multiple YouTube URLs listed in a file with ease.
+
 ## Features
+
 - **YouTube to MP3 Conversion**: Easily convert YouTube videos to MP3 format.
 - **Cross-platform**: Works on Linux, Windows, macOS, and also Termux (Android).
 - **Efficient and Fast**: Optimized for asynchronous operations.
-- **Customizable**: Supports various configuration options to fine-tune the conversion process.
+- **Customizable**: Supports various configuration options (including global configuration) to fine-tune the download and conversion process.
 - **FFmpeg Integration**: Utilizes [FFmpeg][ffmpeg] for high-quality audio processing.
+- **Batch Downloads**: Support batch download from specified batch file containing a list of YouTube URLs (per line).
+- **Simple & Flexible**: Provides a simple and non-complex Node.js library for programmatic use and flexible command-line interface.
 
 ## Installation
 
@@ -19,7 +24,7 @@ npm install -g ytmp3-js
 
 ## Getting Started
 
-YTMP3-JS offers flexible ways to download YouTube videos into audio files and typically will saved them as [AAC (Advanced Audio Coding)](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) unless being converted to specified format. Below are examples showing how to use the command-line interface (CLI) and JavaScript APIs for single and batch downloads.
+YTMP3-JS offers flexible ways to download YouTube videos into audio files and typically will saved them as [AAC (Advanced Audio Coding)][aac] unless being converted to specified format. Below are examples showing how to use the command-line interface (CLI) and JavaScript APIs for single and batch downloads.
 
 ### Using Command Line
 
@@ -44,7 +49,7 @@ For more information about command line options, please refer to [Command Line O
 
 ---
 
-### Using JavaScript APIs (Programmatic)  
+### Using JavaScript APIs (Programmatic)
 
 You can also programmatically download and convert YouTube videos with YTMP3-JS in a Node.js environment.
 
@@ -61,7 +66,7 @@ ytmp3.singleDownload('https://www.youtube.com/watch?v=example', { outDir: '/home
   .catch((error) => console.error('An error occurred:', error));
 ```
 
-This will download the audio of the specified YouTube video, default convert it to AAC format, and save it in the provided directory.
+This will download the audio of the specified YouTube video, default convert it to [AAC][aac] format, and save it in the provided directory.
 
 #### Batch Download
 
@@ -90,7 +95,7 @@ ytmp3.batchDownload(batchFile, { outDir: '/home/downloads' })
   .catch((error) => console.error('An error occurred:', error));
 ```
 
-This command processes each URL in the file, downloads, and converts them to AAC format (default), and saving them in the specified output directory.
+This command processes each URL in the file, downloads, and converts them to [AAC][aac] format (default), and saving them in the specified output directory.
 
 > [!NOTE]  
 > This function does not download all of them in parallel, which can produce race conditions and connection issues on low bandwidth connections; instead, it retrieves the video information and then downloads it sequentially.
@@ -100,6 +105,7 @@ For more information about APIs documentation and usage, please refer to [this h
 ## Example API Usages
 
 Download an audio from a single YouTube URL:
+
 ```javascript
 const ytmp3 = require('ytmp3-js');
 // ESM: import ytmp3 from 'ytmp3-js';
@@ -114,6 +120,7 @@ ytmp3.singleDownload(url)
 ---
 
 Download audios from a list of YouTube URLs within a file:
+
 ```javascript
 const ytmp3 = require('ytmp3-js');
 // ESM: import ytmp3 from 'ytmp3-js';
@@ -184,6 +191,6 @@ for (const url of urls) {
 - [Command-Line Options](./Command-Line-Options)
 - [Configuration Setup](./Configuration-Setup)
 
-
 <!-- LINKS -->
 [ffmpeg]: https://ffmpeg.org
+[aac]: https://en.wikipedia.org/wiki/Advanced_Audio_Coding
