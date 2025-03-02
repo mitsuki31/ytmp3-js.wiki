@@ -28,6 +28,39 @@ This page explains how to configure YTMP3-JS for efficient downloads and audio c
 | └─ `channels`                  | `number`                 | Specifies the output audio channels (1 = mono, 2 = stereo). Optional.                  |
 | └─ `deleteOld`                 | `boolean`                | Deletes the old audio file after conversion. Optional.                          |
 
+### Type Definitions
+
+```ts
+interface YTMP3GlobalConfig {
+  downloadOptions?: {
+    cwd?: string;
+    outDir?: string;
+    convertAudio?: boolean;
+    converterOptions?: {
+      inputOptions?: string[];
+      outputOptions?: string[];
+      format?: string;
+      codec?: string;
+      bitrate?: string | number;
+      channels?: number;
+      deleteOld?: boolean;
+      quiet?: boolean;
+    },
+    quiet?: boolean;
+  },
+  audioConverterOptions?: {
+    inputOptions?: string[];
+    outputOptions?: string[];
+    format?: string;
+    codec?: string;
+    bitrate?: string | number;
+    channels?: number;
+    deleteOld?: boolean;
+    quiet?: boolean;
+  }
+}
+```
+
 ## Global Configuration Setup
 
 The **Global Configuration Setup** allows you to define settings that apply across all YTMP3-JS executions on your system. This method is ideal for setting default paths, enabling specific behaviors like audio conversion, and controlling the general environment for the module.
@@ -73,10 +106,12 @@ export default {
 ```javascript
 'use strict';
 module.exports = {
-  cwd: '/path/to/working/directory',
-  outDir: '/path/to/output/directory',
-  convertAudio: true,
-  quiet: true,
+  downloadOptions: {
+    cwd: '/path/to/working/directory',
+    outDir: '/path/to/output/directory',
+    convertAudio: true,
+    quiet: true
+  },
   audioConverterOptions: {
     format: 'mp3',
     bitrate: 192,
@@ -88,10 +123,12 @@ module.exports = {
 #### JSON Example (`ytmp3-js.json`)
 ```json
 {
-  "cwd": "/path/to/working/directory",
-  "outDir": "/path/to/output/directory",
-  "convertAudio": true,
-  "quiet": true,
+  "downloadOptions": {
+    "cwd": "/path/to/working/directory",
+    "outDir": "/path/to/output/directory",
+    "convertAudio": true,
+    "quiet": true
+  },
   "audioConverterOptions": {
     "format": "mp3",
     "bitrate": 192,
